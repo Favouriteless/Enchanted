@@ -134,7 +134,7 @@ tasks.register<TaskPublishCurseForge>("publishToCurseForge") {
     val mainFile = upload(560363, tasks.remapJar)
     mainFile.releaseType = "release"
     mainFile.addModLoader("Fabric")
-    mainFile.addGameVersion(minecraft_version)
+    mainFile.addGameVersion(minecraft_version, "Client", "Server") // CurseForge treats environments as game versions.
     mainFile.addJavaVersion("Java 17")
     mainFile.changelog = rootProject.file("changelog.txt").readText(Charsets.UTF_8)
 

@@ -1,103 +1,103 @@
 [versions]
 # Enchanted
-    enchanted = "3.1.14"
+enchanted = "3.1.15"
 
 # Mod Dependencies (Common)
-    stateobserver = "1.4.2"
-    sbl = "1.14"
-    jei = "15.3.0.4"
-    forgeconfigapi = "8.0.0"
+stateobserver = "1.4.2"
+sbl = "1.14"
+jei = "15.3.0.4"
+forgeconfigapi = "8.0.0"
 
 # Mod Dependencies (Forge)
-    geckolib-forge = "4.4.4"
-    patchouli-forge = "1.20.1-84-FORGE"
+geckolib-forge = "4.4.4"
+patchouli-forge = "1.20.1-84-FORGE"
 
 # Mod Dependencies (Fabric)
-    geckolib-fabric = "4.4.4"
-    patchouli-fabric = "1.20.1-84-FABRIC"
+geckolib-fabric = "4.4.4"
+patchouli-fabric = "1.20.1-84-FABRIC"
 
 
 # General Dependencies
-    minecraft-range = "[1.20.1,)"
-    minecraft = "1.20.1"
-    parchment-minecraft = "1.20.1"
-    parchment = "2023.09.03"
+minecraft-range = "[1.20.1,)"
+minecraft = "1.20.1"
+parchment-minecraft = "1.20.1"
+parchment = "2023.09.03"
 
 # Fabric Settings
-    fabric = "0.15.11"
-    fabric-api = "0.92.1+1.20.1"
+fabric = "0.15.11"
+fabric-api = "0.92.1+1.20.1"
 
 # Forge Settings
-    forge-fml-range = "[47,)"
-    forge-range = "[47,)"
-    forge = "47.2.30"
-    forge-mc = "1.20.1-47.2.30"
+forge-fml-range = "[47,)"
+forge-range = "[47,)"
+forge = "47.2.30"
+forge-mc = "1.20.1-47.2.30"
 
 # Dependencies
-    mixin = "0.8.5"
-    mixinextras = "0.3.5"
-    mixinextras-range = "[0.3.5,)"
-    jsr305 = "3.0.1"
-    schoomp = "1.2.6"
+mixin = "0.8.5"
+mixinextras = "0.3.5"
+mixinextras-range = "[0.3.5,)"
+jsr305 = "3.0.1"
+schoomp = "1.2.6"
 
 
 # Plugins
-    plugin-minotaur = "2.8.7"
-    plugin-curseforge-gradle = "1.1.18"
-    plugin-idea-ext = "1.1.8"
-    plugin-forge-gradle = "[6.0,6.2)"
-    plugin-mixin = "0.7.+"
-    plugin-parchment-forge-gradle = "1.+"
-    plugin-loom = "1.6-SNAPSHOT"
-    plugin-vanilla-gradle = "0.2.1-SNAPSHOT"
+plugin-minotaur = "2.8.7"
+plugin-curseforge-gradle = "1.1.28" # 1.2.30+ requires Java 25
+plugin-idea-ext = "1.1.8"
+plugin-forge-gradle = "[6.0,6.2)"
+plugin-mixin = "0.7.+"
+plugin-parchment-forge-gradle = "1.+"
+plugin-loom = "1.6-SNAPSHOT"
+plugin-vanilla-gradle = "0.2.1-SNAPSHOT"
 
 [libraries]
 # Mod Dependencies (Common)
-    stateobserver-common = { group = "net.favouriteless.stateobserver", name = "stateobserver-common-1.20.1", version.ref = "stateobserver" }
-    sbl-common = { group = "net.tslat.smartbrainlib", name = "SmartBrainLib-common-1.20.1", version.ref = "sbl" }
-    jei-common-api = { group = "mezz.jei", name = "jei-1.20.1-common-api", version.ref = "jei" }
-    forgeconfigapi-common = { group = "fuzs.forgeconfigapiport", name = "forgeconfigapiport-common", version.ref = "forgeconfigapi" }
+stateobserver-common = { group = "net.favouriteless.stateobserver", name = "stateobserver-common-1.20.1", version.ref = "stateobserver" }
+sbl-common = { group = "net.tslat.smartbrainlib", name = "SmartBrainLib-common-1.20.1", version.ref = "sbl" }
+jei-common-api = { group = "mezz.jei", name = "jei-1.20.1-common-api", version.ref = "jei" }
+forgeconfigapi-common = { group = "fuzs.forgeconfigapiport", name = "forgeconfigapiport-common", version.ref = "forgeconfigapi" }
 
 # Mod Dependencies (Forge)
-    geckolib-forge = { group = "software.bernie.geckolib", name = "geckolib-forge-1.20.1", version.ref = "geckolib-forge" }
-    patchouli-forge = { group = "vazkii.patchouli", name = "Patchouli", version.ref = "patchouli-forge" }
-    stateobserver-forge = { group = "net.favouriteless.stateobserver", name = "stateobserver-forge-1.20.1", version.ref = "stateobserver" }
-    sbl-forge = { group = "net.tslat.smartbrainlib", name = "SmartBrainLib-forge-1.20.1", version.ref = "sbl" }
-    jei-forge = { group = "mezz.jei", name = "jei-1.20.1-forge", version.ref = "jei" }
+geckolib-forge = { group = "software.bernie.geckolib", name = "geckolib-forge-1.20.1", version.ref = "geckolib-forge" }
+patchouli-forge = { group = "vazkii.patchouli", name = "Patchouli", version.ref = "patchouli-forge" }
+stateobserver-forge = { group = "net.favouriteless.stateobserver", name = "stateobserver-forge-1.20.1", version.ref = "stateobserver" }
+sbl-forge = { group = "net.tslat.smartbrainlib", name = "SmartBrainLib-forge-1.20.1", version.ref = "sbl" }
+jei-forge = { group = "mezz.jei", name = "jei-1.20.1-forge", version.ref = "jei" }
 
 # Mod Dependencies (Fabric)
-    geckolib-fabric = { group = "software.bernie.geckolib", name = "geckolib-fabric-1.20.1", version.ref = "geckolib-fabric" }
-    patchouli-fabric = { group = "vazkii.patchouli", name = "Patchouli", version.ref = "patchouli-fabric" }
-    stateobserver-fabric = { group = "net.favouriteless.stateobserver", name = "stateobserver-fabric-1.20.1", version.ref = "stateobserver" }
-    sbl-fabric = { group = "net.tslat.smartbrainlib", name = "SmartBrainLib-fabric-1.20.1", version.ref = "sbl" }
-    jei-fabric = { group = "mezz.jei", name = "jei-1.20.1-fabric", version.ref = "jei" }
-    forgeconfigapi-fabric = { group = "fuzs.forgeconfigapiport", name = "forgeconfigapiport-fabric", version.ref = "forgeconfigapi" }
+geckolib-fabric = { group = "software.bernie.geckolib", name = "geckolib-fabric-1.20.1", version.ref = "geckolib-fabric" }
+patchouli-fabric = { group = "vazkii.patchouli", name = "Patchouli", version.ref = "patchouli-fabric" }
+stateobserver-fabric = { group = "net.favouriteless.stateobserver", name = "stateobserver-fabric-1.20.1", version.ref = "stateobserver" }
+sbl-fabric = { group = "net.tslat.smartbrainlib", name = "SmartBrainLib-fabric-1.20.1", version.ref = "sbl" }
+jei-fabric = { group = "mezz.jei", name = "jei-1.20.1-fabric", version.ref = "jei" }
+forgeconfigapi-fabric = { group = "fuzs.forgeconfigapiport", name = "forgeconfigapiport-fabric", version.ref = "forgeconfigapi" }
 
 # Mixin
-    mixin = { group = "org.spongepowered", name = "mixin", version.ref = "mixin" }
-    mixinextras-common = { group = "io.github.llamalad7", name = "mixinextras-common", version.ref = "mixinextras" }
-    mixinextras-forge = { group = "io.github.llamalad7", name = "mixinextras-forge", version.ref = "mixinextras" }
+mixin = { group = "org.spongepowered", name = "mixin", version.ref = "mixin" }
+mixinextras-common = { group = "io.github.llamalad7", name = "mixinextras-common", version.ref = "mixinextras" }
+mixinextras-forge = { group = "io.github.llamalad7", name = "mixinextras-forge", version.ref = "mixinextras" }
 
 # Platform
-    forge = { group = "net.minecraftforge", name = "forge", version.ref = "forge-mc" }
-    fabric = { group = "net.fabricmc", name = "fabric-loader", version.ref = "fabric" }
-    fabric-api = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.ref = "fabric-api" }
-    minecraft = { group = "com.mojang", name = "minecraft", version.ref = "minecraft" }
-    jsr305 = { group = "com.google.code.findbugs", name = "jsr305", version.ref = "jsr305" }
-    schoomp = { group = "com.diluv.schoomp", name = "Schoomp", version.ref = "schoomp" }
+forge = { group = "net.minecraftforge", name = "forge", version.ref = "forge-mc" }
+fabric = { group = "net.fabricmc", name = "fabric-loader", version.ref = "fabric" }
+fabric-api = { group = "net.fabricmc.fabric-api", name = "fabric-api", version.ref = "fabric-api" }
+minecraft = { group = "com.mojang", name = "minecraft", version.ref = "minecraft" }
+jsr305 = { group = "com.google.code.findbugs", name = "jsr305", version.ref = "jsr305" }
+schoomp = { group = "com.diluv.schoomp", name = "Schoomp", version.ref = "schoomp" }
 
 
 [plugins]
 # Publishing
-    minotaur = { id = "com.modrinth.minotaur", version.ref = "plugin-minotaur" }
-    curseforgegradle = { id = "net.darkhax.curseforgegradle", version.ref = "plugin-curseforge-gradle" }
+minotaur = { id = "com.modrinth.minotaur", version.ref = "plugin-minotaur" }
+curseforgegradle = { id = "net.darkhax.curseforgegradle", version.ref = "plugin-curseforge-gradle" }
 
 # Platform
-    vanillagradle = { id = "org.spongepowered.gradle.vanilla", version.ref = "plugin-vanilla-gradle" }
-    forgegradle = { id = "net.minecraftforge.gradle", version.ref = "plugin-forge-gradle" }
-    loom = { id = "fabric-loom", version.ref = "plugin-loom" }
-    parchmentforgegradle = { id = "org.parchmentmc.librarian.forgegradle", version.ref = "plugin-parchment-forge-gradle" }
+vanillagradle = { id = "org.spongepowered.gradle.vanilla", version.ref = "plugin-vanilla-gradle" }
+forgegradle = { id = "net.minecraftforge.gradle", version.ref = "plugin-forge-gradle" }
+loom = { id = "fabric-loom", version.ref = "plugin-loom" }
+parchmentforgegradle = { id = "org.parchmentmc.librarian.forgegradle", version.ref = "plugin-parchment-forge-gradle" }
 
 # Misc
-    ideaext = { id = "org.jetbrains.gradle.plugin.idea-ext", version.ref = "plugin-idea-ext" }
-    mixin = { id = "org.spongepowered.mixin", version.ref = "plugin-mixin" }
+ideaext = { id = "org.jetbrains.gradle.plugin.idea-ext", version.ref = "plugin-idea-ext" }
+mixin = { id = "org.spongepowered.mixin", version.ref = "plugin-mixin" }

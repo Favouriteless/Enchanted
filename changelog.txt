@@ -1,1 +1,1 @@
-- FIXED: JEI/EMI's recipe transfer button does not behave correctly with distillery recipes.
+- FIXED: Witch oven does not sort fuel and jars correctly from hopper inputs

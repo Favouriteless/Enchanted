@@ -86,7 +86,8 @@ minecraft {
             property("forge.logging.console.level", "debug")
             property("mixin.env.remapRefMap", "true")
             property("mixin.env.refMapRemappingFile", "${project.projectDir}/build/createSrgToMcp/output.srg")
-            args("--mod", mod_id, "--all",
+            args(
+                "--mod", mod_id, "--all",
                 "--output", project(":common").file("src/generated/resources/").absolutePath,
                 "--existing", project(":common").file("src/main/resources/").absolutePath
             )
@@ -102,25 +103,25 @@ minecraft {
 }
 
 dependencies {
-    compileOnly( project(":common") )
+    compileOnly(project(":common"))
     minecraft(libs.forge)
-    implementation( libs.jsr305 )
+    implementation(libs.jsr305)
 
     if (System.getProperty("idea.sync.active") != "true")
         annotationProcessor(variantOf(libs.mixin) { classifier("processor") })
 
-    compileOnly( libs.mixinextras.common )
-    annotationProcessor( libs.mixinextras.common )
-    testCompileOnly( libs.mixinextras.common )
+    compileOnly(libs.mixinextras.common)
+    annotationProcessor(libs.mixinextras.common)
+    testCompileOnly(libs.mixinextras.common)
 
     runtimeOnly(libs.mixinextras.forge)
     jarJar(libs.mixinextras.forge) { jarJar.ranged(this, libs.versions.mixinextras.range.get()) }
 
-    implementation( fg.deobf(libs.geckolib.forge.get()) )
-    implementation( fg.deobf(libs.patchouli.forge.get()) )
-    implementation( fg.deobf(libs.sbl.forge.get()) )
-    implementation( fg.deobf(libs.stateobserver.forge.get()) )
-    implementation( fg.deobf(libs.jei.forge.get()) )
+    implementation(fg.deobf(libs.geckolib.forge.get()))
+    implementation(fg.deobf(libs.patchouli.forge.get()))
+    implementation(fg.deobf(libs.sbl.forge.get()))
+    implementation(fg.deobf(libs.stateobserver.forge.get()))
+    implementation(fg.deobf(libs.jei.forge.get()))
 }
 
 mixin {
@@ -191,7 +192,7 @@ tasks.register<TaskPublishCurseForge>("publishToCurseForge") {
     val mainFile = upload(560363, tasks.jarJar)
     mainFile.releaseType = "release"
     mainFile.addModLoader("Forge", "NeoForge")
-    mainFile.addGameVersion(minecraft_version)
+    mainFile.addGameVersion(minecraft_version, "Client", "Server") // CurseForge treats environments as game versions.
     mainFile.addJavaVersion("Java 17")
     mainFile.changelog = rootProject.file("changelog.txt").readText(Charsets.UTF_8)
 

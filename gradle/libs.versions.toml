@@ -38,7 +38,7 @@
     plugin-mod-dev-gradle = "2.0.141"
     plugin-loom = "1.16-SNAPSHOT"
     plugin-minotaur = "2.9.0"
-    plugin-curseforge-gradle = "1.1.25"
+    plugin-curseforge-gradle = "1.1.28"
     plugin-idea-ext = "1.1.8"
     plugin-mixin = "0.7.+"
 

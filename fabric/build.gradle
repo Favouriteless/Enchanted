@@ -99,7 +99,7 @@ tasks.register("curseforge", TaskPublishCurseForge) {
     main.changelog = rootProject.file("changelog.txt").getText("UTF-8")
 
     main.addModLoader("Fabric")
-    main.addGameVersion(mcVersion)
+    main.addGameVersion(mcVersion, "Client", "Server")
     main.addJavaVersion("Java 21")
     
     main.addRequirement(

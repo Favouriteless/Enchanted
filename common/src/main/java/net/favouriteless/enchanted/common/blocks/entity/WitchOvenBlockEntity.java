@@ -33,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
 public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements MenuProvider, WorldlyContainer {
 
     private static final int[] TOP_SLOTS = new int[] { 0 };
-    private static final int[] SIDE_SLOTS = new int[] { 1, 2 }; // Jar input and fuel, filtered in canPlaceItemThroughFace.
+    private static final int[] SIDE_SLOTS = new int[] { 1, 2 };
     private static final int[] BOTTOM_SLOTS = new int[] { 3, 4 };
 
     private final CachedCheck<SingleRecipeInput, SmeltingRecipe> smeltCheck;

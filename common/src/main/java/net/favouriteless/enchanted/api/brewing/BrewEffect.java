@@ -1,6 +1,6 @@
 package net.favouriteless.enchanted.api.brewing;
 
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -10,30 +10,26 @@ import net.minecraft.world.phys.Vec3;
 public interface BrewEffect {
 
     /**
-     * Called when a brew with this effect is consumed by a player.
-     *
-     * @param player   The {@link Player} who consumed the brew.
-     * @param strength The strength of the brew effect.
+     * Called when a brew is consumed by an entity.
      */
-    void onConsumed(Player player, int strength);
+    void onConsumed(Entity entity, int strength);
 
     /**
-     * Called when a brew with this effect is splashed in a level.
-     *
-     * @param level    The {@link Level} the brew was splashed in.
-     * @param pos      The position the brew impacted a block or entity at.
-     * @param type     The {@link SplashType} of the impact.
-     * @param strength The strength of the brew effect.
+     * Called when a brew hits an entity in-world.
+     */
+    void onSplashed(Entity entity, SplashType type, int strength);
+
+    /**
+     * Called when a brew lands on a block or entity.
      */
     void onSplashed(Level level, Vec3 pos, SplashType type, int strength);
 
 
     /**
-     * Represents a type of splash effect, determined by the type of brew being splashed. It is up to the implementer to
-     * define these, but the javadocs contain general guidelines.
+     * Represents a type of splash effect, determined by the type of brew being splashed.
      * <p>
      * <b>IMPORTANT:</b> New splash types may be added in the future. Implementers should provide a sensible default
-     * case, such as standard {@link SplashType#SPLASH}.
+     * case, such as {@link SplashType#SPLASH}.
      * </p>
      */
     enum SplashType {

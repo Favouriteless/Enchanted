@@ -33,8 +33,7 @@ import org.jetbrains.annotations.Nullable;
 public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements MenuProvider, WorldlyContainer {
 
     private static final int[] TOP_SLOTS = new int[] { 0 };
-    private static final int[] SIDE_SLOTS = new int[] { 1 };
-    private static final int[] FACE_SLOTS = new int[] { 2 };
+    private static final int[] SIDE_SLOTS = new int[] { 1, 2 }; // Jar input and fuel, filtered in canPlaceItemThroughFace.
     private static final int[] BOTTOM_SLOTS = new int[] { 3, 4 };
 
     private final CachedCheck<SingleRecipeInput, SmeltingRecipe> smeltCheck;
@@ -291,8 +290,6 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
             return TOP_SLOTS;
         } else if (face == Direction.DOWN) {
             return BOTTOM_SLOTS;
-        } else if (face.getAxis() == level.getBlockState(worldPosition).getValue(WitchOvenBlock.FACING).getAxis()) {
-            return FACE_SLOTS;
         } else {
             return SIDE_SLOTS;
         }
@@ -300,10 +297,13 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
 
     @Override
     public boolean canPlaceItemThroughFace(int index, @NotNull ItemStack stack, @Nullable Direction face) {
-        if (index == 1) {
-            return stack.getItem() == EItems.CLAY_JAR.get();
-        }
-        return index != 3 && index != 4;
+        return switch (index) {
+            case 0 -> true;
+            case 1 -> stack.is(EItems.CLAY_JAR.get());
+            case 2 -> EServices.PLATFORM.getBurnTime(stack, RecipeType.SMELTING) > 0
+                    || stack.is(Items.BUCKET) && !getFuel().is(Items.BUCKET);
+            default -> false;
+        };
     }
 
     @Override

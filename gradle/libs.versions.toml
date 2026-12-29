@@ -43,7 +43,7 @@ schoomp = "1.2.6"
 
 # Plugins
 plugin-minotaur = "2.8.7"
-plugin-curseforge-gradle = "1.1.28" # 1.2.30+ requires Java 25
+plugin-curseforge-gradle = "1.1.28"
 plugin-idea-ext = "1.1.8"
 plugin-forge-gradle = "[6.0,6.2)"
 plugin-mixin = "0.7.+"

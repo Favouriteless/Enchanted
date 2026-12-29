@@ -42,8 +42,7 @@ import org.jetbrains.annotations.Nullable;
 public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements MenuProvider, WorldlyContainer {
 
     private static final int[] TOP_SLOTS = new int[] { 0 };
-    private static final int[] SIDE_SLOTS = new int[] { 1 };
-    private static final int[] FACE_SLOTS = new int[] { 2 };
+    private static final int[] SIDE_SLOTS = new int[] { 1, 2 }; // Jar and fuel
     private static final int[] BOTTOM_SLOTS = new int[] { 3, 4 };
 
     private final RecipeManager.CachedCheck<Container, SmeltingRecipe> smeltCheck;
@@ -57,7 +56,7 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
     private final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
-            return switch(index) {
+            return switch (index) {
                 case 0 -> burnProgress;
                 case 1 -> burnDuration;
                 case 2 -> cookProgress;
@@ -68,7 +67,7 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
 
         @Override
         public void set(int index, int value) {
-            switch(index) {
+            switch (index) {
                 case 0:
                     burnProgress = value;
                 case 1:
@@ -93,11 +92,11 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
     }
 
     public static <T extends BlockEntity> void serverTick(Level level, BlockPos blockPos, BlockState blockState, T t) {
-        if(t instanceof WitchOvenBlockEntity be) {
+        if (t instanceof WitchOvenBlockEntity be) {
             boolean startedBurning = be.isLit();
             boolean isChanged = false;
 
-            if(be.isLit())
+            if (be.isLit())
                 be.burnProgress--;
 
             ItemStack fuelStack = be.getFuel();
@@ -105,37 +104,35 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
             boolean hasFuel = !fuelStack.isEmpty();
             boolean hasInput = !be.getInput().isEmpty();
 
-            if(be.isLit() || hasInput && hasFuel) {
+            if (be.isLit() || hasInput && hasFuel) {
                 Recipe<?> recipe = hasInput ? be.smeltCheck.getRecipeFor(be, level).orElse(null) : null;
 
-                if(!be.isLit() && be.canBurn(recipe)) { // Handle starting off a stack of fuel or refreshing burn timer.
+                if (!be.isLit() && be.canBurn(recipe)) { // Handle starting off a stack of fuel or refreshing burn timer.
                     be.burnProgress = CommonServices.PLATFORM.getBurnTime(fuelStack, RecipeType.SMELTING);
                     be.burnDuration = be.burnProgress;
                     if (be.isLit()) {
                         isChanged = true;
-                        if(CommonServices.PLATFORM.hasCraftingRemainingItem(fuelStack))
+                        if (CommonServices.PLATFORM.hasCraftingRemainingItem(fuelStack))
                             be.inventory.set(2, CommonServices.PLATFORM.getCraftingRemainingItem(fuelStack));
-                        else if(hasFuel) {
+                        else if (hasFuel) {
                             fuelStack.shrink(1);
                             ItemStack remainder = CommonServices.PLATFORM.getCraftingRemainingItem(fuelStack);
-                            if(fuelStack.isEmpty())
+                            if (fuelStack.isEmpty())
                                 be.inventory.set(2, remainder == null ? ItemStack.EMPTY : remainder);
                         }
                     }
                 }
 
-                if(be.isLit() && be.canBurn(recipe)) {
-                    if(++be.cookProgress == be.cookDuration) {
+                if (be.isLit() && be.canBurn(recipe)) {
+                    if (++be.cookProgress == be.cookDuration) {
                         be.cookProgress = 0;
                         be.cookDuration = getTotalCookTime(level, be);
                         be.burn(recipe);
                         isChanged = true;
                     }
-                }
-                else
+                } else
                     be.cookProgress = 0;
-            }
-            else if(!be.isLit() && be.cookProgress > 0)
+            } else if (!be.isLit() && be.cookProgress > 0)
                 be.cookProgress = Mth.clamp(be.cookProgress - 2, 0, be.cookDuration); // Tick the progress down if fuel ran out.
 
             if (startedBurning != be.isLit()) { // Update fume funnels and self if the burn state changed
@@ -145,26 +142,27 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
             }
 
 
-            if(isChanged)
+            if (isChanged)
                 be.setChanged();
         }
     }
 
     /**
      * Attempt to smelt the item in this {@link WitchOvenBlockEntity}'s input slot and roll for a byproduct.
+     *
      * @param recipe The smelting recipe to use.
      */
     private void burn(@Nullable Recipe<?> recipe) {
-        if(canBurn(recipe)) {
+        if (canBurn(recipe)) {
             ItemStack input = getInput();
             ItemStack fuel = getFuel();
             ItemStack result = recipe.getResultItem(level.registryAccess());
             ItemStack output = getOutput();
 
-            if(Enchanted.RANDOM.nextDouble() <= getByproductChance())
+            if (Enchanted.RANDOM.nextDouble() <= getByproductChance())
                 tryCreateByproduct(ovenCheck.getRecipeFor(this, level).orElse(null));
 
-            if(output.isEmpty()) // Output the smelting item
+            if (output.isEmpty()) // Output the smelting item
                 inventory.set(3, result.copy());
             else
                 output.grow(1);
@@ -179,21 +177,23 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
     /**
      * Check if this {@link WitchOvenBlockEntity} has enough space for the output of a given recipe, and the input is
      * not blacklisted.
+     *
      * @param recipe The recipe to check for.
+     *
      * @return True if space is found, otherwise false.
      */
     private boolean canBurn(@Nullable Recipe<?> recipe) {
         ItemStack input = getInput();
-        if(recipe != null && !input.is(EnchantedTags.Items.WITCH_OVEN_BLACKLIST)) {
-            ItemStack result = ((Recipe<Container>)recipe).assemble(this, level.registryAccess());
-            if(result.isEmpty())
+        if (recipe != null && !input.is(EnchantedTags.Items.WITCH_OVEN_BLACKLIST)) {
+            ItemStack result = ((Recipe<Container>) recipe).assemble(this, level.registryAccess());
+            if (result.isEmpty())
                 return false; // Don't bother checking recipes with no output.
             else {
                 ItemStack output = getOutput();
-                if(output.isEmpty())
+                if (output.isEmpty())
                     return true; // Check the output is valid to place the result into.
                 else {
-                    if(!ItemStack.isSameItemSameTags(output, result))
+                    if (!ItemStack.isSameItemSameTags(output, result))
                         return false;
                     else
                         return output.getCount() + result.getCount() <= output.getMaxStackSize();
@@ -205,19 +205,20 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
 
     /**
      * Attempt to create a byproduct from the item currently in the input slot, assuming enough jars are present.
+     *
      * @param recipe The {@link Recipe} to create a result from.
      */
     private void tryCreateByproduct(@Nullable ByproductRecipe recipe) {
-        if(recipe != null && !getInput().isEmpty()) {
+        if (recipe != null && !getInput().isEmpty()) {
             ItemStack result = recipe.assemble(this, level.registryAccess());
-            if(!result.isEmpty()) {
+            if (!result.isEmpty()) {
                 ItemStack jars = getJarInput();
 
-                if(jars.getCount() >= result.getCount()) {
+                if (jars.getCount() >= result.getCount()) {
                     ItemStack output = getJarOutput();
-                    if(output.isEmpty())
+                    if (output.isEmpty())
                         inventory.set(4, result);
-                    else if(ItemStack.isSameItemSameTags(output, result) && output.getCount() + result.getCount() <= output.getMaxStackSize())
+                    else if (ItemStack.isSameItemSameTags(output, result) && output.getCount() + result.getCount() <= output.getMaxStackSize())
                         output.grow(result.getCount());
 
                     jars.shrink(result.getCount());
@@ -225,16 +226,16 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
             }
         }
     }
-    
+
     /**
      * Updates lit property of fume funnels attached to this {@link WitchOvenBlockEntity}.
      */
     private void updateFumeFunnels() {
-        if(!level.isClientSide) {
+        if (!level.isClientSide) {
             BlockState state = level.getBlockState(worldPosition);
             Direction facing = state.getValue(WitchOvenBlock.FACING);
 
-            BlockPos[] potentialFilters = new BlockPos[]{
+            BlockPos[] potentialFilters = new BlockPos[] {
                     new BlockPos(worldPosition.offset(facing.getClockWise().getNormal())),
                     new BlockPos(worldPosition.offset(facing.getCounterClockWise().getNormal())),
                     new BlockPos(worldPosition.offset(Direction.UP.getNormal()))
@@ -259,10 +260,10 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
                 level.getBlockState(worldPosition.offset(facing.getCounterClockWise().getNormal())).getBlock()
         };
 
-        for(Block block : potentialFilters) {
-            if(block == EBlocks.FUME_FUNNEL.get())
+        for (Block block : potentialFilters) {
+            if (block == EBlocks.FUME_FUNNEL.get())
                 byproductChance += 0.20D;
-            else if(block == EBlocks.FUME_FUNNEL_FILTERED.get())
+            else if (block == EBlocks.FUME_FUNNEL_FILTERED.get())
                 byproductChance += 0.35D;
         }
         return byproductChance;
@@ -327,26 +328,28 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
 
     @Override
     public int[] getSlotsForFace(@NotNull Direction face) {
-        if(face == Direction.UP)
+        if (face == Direction.UP)
             return TOP_SLOTS;
-        else if(face == Direction.DOWN)
+        else if (face == Direction.DOWN)
             return BOTTOM_SLOTS;
-        else if(face.getAxis() == level.getBlockState(worldPosition).getValue(WitchOvenBlock.FACING).getAxis())
-            return FACE_SLOTS;
         else
             return SIDE_SLOTS;
     }
 
     @Override
     public boolean canPlaceItemThroughFace(int index, @NotNull ItemStack stack, @Nullable Direction face) {
-        if(index == 1)
-            return stack.getItem() == EItems.CLAY_JAR.get();
-        return index != 3 && index != 4;
+        return switch (index) {
+            case 0 -> true;
+            case 1 -> stack.is(EItems.CLAY_JAR.get());
+            case 2 ->
+                    CommonServices.PLATFORM.getBurnTime(stack, RecipeType.SMELTING) > 0 || stack.is(Items.BUCKET) && !getFuel().is(Items.BUCKET);
+            default -> false;
+        };
     }
 
     @Override
     public boolean canTakeItemThroughFace(int index, @NotNull ItemStack stack, @Nullable Direction face) {
-        if(face == Direction.DOWN && index == 1)
+        if (face == Direction.DOWN && index == 1)
             return stack.is(Items.WATER_BUCKET) || stack.is(Items.BUCKET);
         else
             return true;
@@ -357,7 +360,7 @@ public class WitchOvenBlockEntity extends ContainerBlockEntityBase implements Me
         boolean matching = !stack.isEmpty() && ItemStack.isSameItemSameTags(stack, getInput());
         inventory.set(index, stack);
 
-        if(index == 0 && !matching) {
+        if (index == 0 && !matching) {
             cookDuration = getTotalCookTime(level, this);
             cookProgress = 0;
             setChanged();
